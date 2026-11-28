@@ -13,16 +13,20 @@ import (
 	"iptvweb/internal/server"
 )
 
+var commit = "@latest"
+
 func main() {
-	cfg, err := config.Load("config.toml")
+	fmt.Printf("[main] iptvweb commit: %s\n", commit)
+	configPath := config.ConfigPath()
+	cfg, err := config.Load(configPath)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "failed to load config: %v\n", err)
-		fmt.Fprintln(os.Stderr, "please copy config.toml.example to config.toml and configure it")
+		fmt.Fprintf(os.Stderr, "failed to load config %q: %v\n", configPath, err)
+		fmt.Fprintf(os.Stderr, "please copy config.toml.example to %s and configure it, or set %s to an existing file\n", configPath, config.EnvConfigPath)
 		os.Exit(1)
 	}
 
 	if cfg.M3U.URL == "" {
-		fmt.Fprintln(os.Stderr, "error: m3u.url is not set in config.toml")
+		fmt.Fprintf(os.Stderr, "error: m3u.url is not set in %s\n", configPath)
 		os.Exit(1)
 	}
 

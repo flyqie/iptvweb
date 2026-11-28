@@ -1,0 +1,11 @@
+.git
+.github
+.claude
+config.toml
+*.m3u
+*.m3u8
+iptvweb
+iptvweb.exe
+iptvweb-linux
+iptvweb-darwin
+*.md

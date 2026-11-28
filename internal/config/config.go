@@ -26,7 +26,17 @@ type Config struct {
 const (
 	DetectModeURL   = "url"
 	DetectModeProbe = "probe"
+
+	EnvConfigPath     = "IPTVWEB_CONFIG"
+	DefaultConfigPath = "config.toml"
 )
+
+func ConfigPath() string {
+	if path := strings.TrimSpace(os.Getenv(EnvConfigPath)); path != "" {
+		return path
+	}
+	return DefaultConfigPath
+}
 
 func DefaultConfig() Config {
 	return Config{

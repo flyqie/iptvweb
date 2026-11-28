@@ -53,7 +53,17 @@ auto_update = 1440
 # 下载依赖
 go mod tidy
 
-# 运行
+# 运行（默认读取当前目录下的 config.toml）
+go run ./cmd/iptvweb
+
+# 通过环境变量指定配置文件路径
+IPTVWEB_CONFIG=/etc/iptvweb/config.toml go run ./cmd/iptvweb
+```
+
+PowerShell：
+
+```powershell
+$env:IPTVWEB_CONFIG = "D:\iptv\config.toml"
 go run ./cmd/iptvweb
 ```
 
@@ -62,6 +72,8 @@ go run ./cmd/iptvweb
 打开浏览器访问 `http://localhost:8080`
 
 ## 配置说明
+
+配置文件路径默认为当前工作目录下的 `config.toml`，可通过环境变量 `IPTVWEB_CONFIG` 指定其他路径。
 
 | 配置项 | 说明 | 默认值 |
 |--------|------|--------|
